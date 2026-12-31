@@ -1,7 +1,6 @@
 // Copyright 2025 GDSRWave
 #include <string>
 #include <Geode/Geode.hpp>
-#include <alphalaneous.editortab_api/include/EditorTabAPI.hpp>
 #include "../utils/Theming.hpp"
 
 using namespace geode::prelude;
@@ -74,9 +73,8 @@ class $modify(EditorUI) {
         bool ttb = Mod::get()->getSavedValue<bool>("opt-u-theme-creator-tools");
         if (!ttb) return true;
 
-        alpha::editor_tabs::addTab("gdsrwave.jfp/themetools", alpha::editor_tabs::EDIT,
-                [this]() -> CCNode* {
-            EditorUI* ui = this;
+        // a plain column of buttons, so no editor tab mod is needed
+        EditorUI* ui = this;
             auto arr = CCArray::create();
             // floor seg export btn
             auto floorBtnSpr = CCSprite::create("GJ_button_01-uhd.png");
@@ -162,17 +160,18 @@ class $modify(EditorUI) {
             infoBtn->setID("jfpt-theme-info-btn");
             arr->addObject(infoBtn);
 
-            auto spanArray = std::vector<geode::Ref<cocos2d::CCNode>>();
-            for (int i = 0; i < arr->count(); ++i) {
-                spanArray.push_back(static_cast<CCNode*>(arr->objectAtIndex(i)));
-            }
-            return alpha::editor_tabs::createEditButtonBar(spanArray);
-        },
-        []() -> CCNode* {
-            CCLabelBMFont* textLabel = CCLabelBMFont::create("JFP", "bigFont.fnt");
-            textLabel->setScale(0.4f);
-            return textLabel;
-        });
+        auto menu = CCMenu::create();
+        menu->setPosition({0.f, 0.f});
+        float y = CCDirector::get()->getWinSize().height / 2 + 75.f;
+        for (int i = 0; i < arr->count(); ++i) {
+            auto button = static_cast<CCNode*>(arr->objectAtIndex(i));
+            button->setScale(0.55f);
+            static_cast<CCMenuItemSpriteExtra*>(button)->m_baseScale = 0.55f;
+            button->setPosition({25.f, y - i * 27.f});
+            menu->addChild(button);
+        }
+        menu->setID("theme-tools-menu"_spr);
+        this->addChild(menu, 10);
 
         return true;
     }
