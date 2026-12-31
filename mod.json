@@ -23,7 +23,6 @@
 		]
 	},
 	"dependencies": {
-		"hjfod.gmd-api": ">=v1.4.0",
 		"geode.node-ids": ">=v1.20.0",
 		"alphalaneous.editortab_api": ">=2.1.10"		
 	},
