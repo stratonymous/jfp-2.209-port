@@ -14,12 +14,12 @@
 	"resources": {
 		"spritesheets": {
 			"jfp": [
-				"resources/*.png"
+				"resources/resources/*.png"
 			]
 		},
 		"files": [
-			"resources/themes/*.jfpt",
-			"resources/jfpLoop.mp3"
+			"resources/resources/themes/*.jfpt",
+			"resources/resources/jfpLoop.mp3"
 		]
 	},
 	"dependencies": {
