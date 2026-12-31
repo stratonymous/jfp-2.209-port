@@ -23,8 +23,7 @@
 		]
 	},
 	"dependencies": {
-		"geode.node-ids": ">=v1.20.0",
-		"alphalaneous.editortab_api": ">=2.1.10"		
+		"geode.node-ids": ">=v1.20.0"
 	},
 	"tags": [
 		"gameplay",
